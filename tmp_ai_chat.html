@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daily Wellness - AI Health Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#8ecdff",
+                    "surface-variant": "#e0e3e4",
+                    "inverse-primary": "#8ecdff",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#40484f",
+                    "surface-bright": "#f7fafb",
+                    "secondary-container": "#94f0df",
+                    "on-surface": "#181c1d",
+                    "on-tertiary-fixed": "#00201d",
+                    "primary-fixed": "#cbe6ff",
+                    "tertiary-fixed-dim": "#71d7cd",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e5e9ea",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#00504a",
+                    "inverse-surface": "#2d3132",
+                    "secondary-fixed": "#97f3e2",
+                    "surface": "#f7fafb",
+                    "surface-dim": "#d7dadb",
+                    "on-primary-fixed": "#001e30",
+                    "on-primary": "#ffffff",
+                    "on-background": "#181c1d",
+                    "secondary-fixed-dim": "#7ad7c6",
+                    "on-primary-fixed-variant": "#004b71",
+                    "inverse-on-surface": "#eef1f2",
+                    "background": "#f7fafb",
+                    "tertiary-container": "#006a63",
+                    "outline": "#707880",
+                    "on-secondary-fixed": "#00201b",
+                    "tertiary-fixed": "#8ef4e9",
+                    "on-secondary-fixed-variant": "#005047",
+                    "surface-tint": "#006494",
+                    "on-primary-container": "#b6ddff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#006f62",
+                    "primary": "#004b71",
+                    "on-tertiary-container": "#83eadf",
+                    "secondary": "#006b5e",
+                    "surface-container-highest": "#e0e3e4",
+                    "surface-container-low": "#f1f4f5",
+                    "primary-container": "#006494",
+                    "outline-variant": "#c0c7d0",
+                    "error": "#ba1a1a",
+                    "surface-container": "#ebeeef"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-50/80 backdrop-blur-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed flex items-center justify-center">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up professional portrait of a smiling middle-aged man with kind eyes against a soft neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCICyGzytVe85Sg26Yu5pkKDpjR78ryJxI766x1Iig8dkd-QVSkHXjwqDgoW_sa_1xXEOsnOTCQOi3LLGFI5yNEoGN7ab3vnF_npCqQFVxaT4bQgrjyBp1KCZBWgKqGGgoleUVsS65-vK3kmOHbhPFTBdlpinDt3z3D4DR7vbP5eQNJNTZJX8hkrfYB-exkC-82Cv5L8DClrKfRszuH6oSgLG97M7XdD6TeqCAy0EpFHrUPQqR4gVqlfeP5j1zJ1xPZP8n32v4HxEw"/>
+</div>
+<span class="text-xl font-bold tracking-tight text-sky-900 font-headline">Daily Wellness</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-slate-200/50 transition-colors text-sky-900 active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 mt-20 mb-28 max-w-4xl mx-auto w-full px-4 md:px-6">
+<!-- Welcome & Intro Section -->
+<section class="py-8 text-center">
+<h1 class="text-3xl font-extrabold font-headline text-primary tracking-tight mb-2">Health Assistant</h1>
+<p class="text-on-surface-variant max-w-md mx-auto text-sm leading-relaxed">
+                Your clinical sanctuary for medical insights. Ask about medications, symptoms, or wellness routines.
+            </p>
+</section>
+<!-- Chat Conversation History -->
+<div class="space-y-8 pb-12">
+<!-- User Message -->
+<div class="flex justify-end items-start gap-3">
+<div class="max-w-[80%] flex flex-col items-end">
+<div class="bg-primary-container text-white px-5 py-3 rounded-3xl rounded-tr-none shadow-sm">
+<p class="text-sm font-medium leading-relaxed">Are there any common side effects for Lisinopril I should be aware of? I just started it today.</p>
+</div>
+<span class="text-[10px] uppercase tracking-widest text-outline mt-2 font-semibold">10:42 AM</span>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex justify-start items-start gap-4">
+<div class="w-10 h-10 rounded-2xl bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div class="max-w-[85%]">
+<div class="bg-surface-container-lowest p-6 rounded-3xl rounded-tl-none border-l-4 border-primary shadow-[0_8px_32px_rgba(0,75,113,0.04)]">
+<h3 class="text-primary font-bold font-headline mb-3 text-lg">Lisinopril Overview</h3>
+<p class="text-on-surface text-sm leading-relaxed mb-4">
+                            Lisinopril is an ACE inhibitor commonly used for high blood pressure. While most people tolerate it well, here are the primary things to watch for:
+                        </p>
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-tertiary text-lg">warning</span>
+<div class="text-xs font-semibold text-on-surface-variant">Dry, persistent cough (most common)</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-tertiary text-lg">water_drop</span>
+<div class="text-xs font-semibold text-on-surface-variant">Dizziness when standing up quickly</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/20">
+<p class="text-xs text-on-surface-variant italic">Important: If you experience swelling of the face or tongue, seek immediate medical attention.</p>
+</div>
+</div>
+<span class="text-[10px] uppercase tracking-widest text-outline mt-2 font-semibold ml-1">Daily Assistant • Just now</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex justify-end items-start gap-3">
+<div class="max-w-[80%] flex flex-col items-end">
+<div class="bg-primary-container text-white px-5 py-3 rounded-3xl rounded-tr-none shadow-sm">
+<p class="text-sm font-medium leading-relaxed">Are there generic versions that are cheaper?</p>
+</div>
+<span class="text-[10px] uppercase tracking-widest text-outline mt-2 font-semibold">10:45 AM</span>
+</div>
+</div>
+<!-- AI Typing Indicator (Decorative) -->
+<div class="flex justify-start items-start gap-4">
+<div class="w-10 h-10 rounded-2xl bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div class="bg-surface-container-low px-5 py-3 rounded-2xl flex gap-1 items-center">
+<div class="w-1.5 h-1.5 bg-outline rounded-full animate-pulse"></div>
+<div class="w-1.5 h-1.5 bg-outline rounded-full animate-pulse delay-75"></div>
+<div class="w-1.5 h-1.5 bg-outline rounded-full animate-pulse delay-150"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action / Input Bar -->
+<div class="fixed bottom-24 left-0 w-full px-4 md:px-6 z-40">
+<div class="max-w-4xl mx-auto">
+<div class="bg-surface-container-lowest/90 backdrop-blur-xl rounded-full p-2 flex items-center gap-2 shadow-[0_8px_48px_rgba(0,0,0,0.08)]">
+<button class="p-3 rounded-full text-outline hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-sm font-medium text-on-surface px-2" placeholder="Ask about medication, side effects..." type="text"/>
+<button class="bg-primary text-white p-3 rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-3 bg-white/80 backdrop-blur-xl rounded-t-3xl shadow-[0_-8px_32px_rgba(0,75,113,0.08)]">
+<div class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:bg-sky-50 transition-colors">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span class="text-xs font-semibold font-body">Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:bg-sky-50 transition-colors">
+<span class="material-symbols-outlined mb-1">medication</span>
+<span class="text-xs font-semibold font-body">Medication</span>
+</div>
+<!-- Active Tab: Assistant/History Context -->
+<div class="flex flex-col items-center justify-center bg-sky-100 text-sky-900 rounded-2xl px-5 py-2 active:scale-90 duration-300 transition-transform">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="text-xs font-semibold font-body">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:bg-sky-50 transition-colors">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="text-xs font-semibold font-body">Settings</span>
+</div>
+</nav>
+<!-- Script to ensure icons load at correct weight -->
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</body></html>

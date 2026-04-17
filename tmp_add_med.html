@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Medication - Daily Wellness</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#8ecdff",
+                        "surface-variant": "#e0e3e4",
+                        "inverse-primary": "#8ecdff",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#40484f",
+                        "surface-bright": "#f7fafb",
+                        "secondary-container": "#94f0df",
+                        "on-surface": "#181c1d",
+                        "on-tertiary-fixed": "#00201d",
+                        "primary-fixed": "#cbe6ff",
+                        "tertiary-fixed-dim": "#71d7cd",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e5e9ea",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "on-error": "#ffffff",
+                        "tertiary": "#00504a",
+                        "inverse-surface": "#2d3132",
+                        "secondary-fixed": "#97f3e2",
+                        "surface": "#f7fafb",
+                        "surface-dim": "#d7dadb",
+                        "on-primary-fixed": "#001e30",
+                        "on-primary": "#ffffff",
+                        "on-background": "#181c1d",
+                        "secondary-fixed-dim": "#7ad7c6",
+                        "on-primary-fixed-variant": "#004b71",
+                        "inverse-on-surface": "#eef1f2",
+                        "background": "#f7fafb",
+                        "tertiary-container": "#006a63",
+                        "outline": "#707880",
+                        "on-secondary-fixed": "#00201b",
+                        "tertiary-fixed": "#8ef4e9",
+                        "on-secondary-fixed-variant": "#005047",
+                        "surface-tint": "#006494",
+                        "on-primary-container": "#b6ddff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#006f62",
+                        "primary": "#004b71",
+                        "on-tertiary-container": "#83eadf",
+                        "secondary": "#006b5e",
+                        "surface-container-highest": "#e0e3e4",
+                        "surface-container-low": "#f1f4f5",
+                        "primary-container": "#006494",
+                        "outline-variant": "#c0c7d0",
+                        "error": "#ba1a1a",
+                        "surface-container": "#ebeeef"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .pill-active {
+            font-variation-settings: 'FILL' 1;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- Top Navigation -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-50/80 backdrop-blur-xl">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-200/50 transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight text-sky-900">Add Medication</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500">help_outline</span>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-8">
+<!-- Scan Section -->
+<section class="relative overflow-hidden group">
+<button class="w-full aspect-[16/7] rounded-xl bg-gradient-to-br from-primary to-primary-container p-1 flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-20" data-alt="Close up of medical pills and a clinical lab background with soft teal and white lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDIU9wNbZ1eqsflln13SFNj8WVsoDgENVZLacw6CGRHrBh2T27-TUa_ru0HJoLaVQEiigkZQfPadRNLIYMUNy-gdtdU12CSWJR-Ye312YpCFUzh-bKlUJhPLZDFUYSbxttd06HvPO6ZmN55mh_99Veiznf74HduKx6GRIyY6KjGFfQSZLcPzFWhbhR_Re4gP4XBVSILu3RBBEXfM6mFHECTvyE9Uwuxz05Kx2cAawYMgZVUgVhloG96ZqsXxp3UExzppICKpuEAG6wl'); background-size: cover; background-position: center;"></div>
+<div class="relative z-10 flex flex-col items-center gap-3">
+<div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'wght' 300;">photo_camera</span>
+</div>
+<span class="text-white font-headline font-bold text-lg">Scan Prescription</span>
+<span class="text-white/80 text-sm">Use your camera to auto-fill details</span>
+</div>
+</button>
+</section>
+<!-- Form Divider -->
+<div class="flex items-center gap-4 py-2">
+<div class="h-px flex-1 bg-outline-variant/15"></div>
+<span class="text-on-surface-variant text-xs font-semibold tracking-widest uppercase">OR ENTER MANUALLY</span>
+<div class="h-px flex-1 bg-outline-variant/15"></div>
+</div>
+<!-- Manual Entry Form -->
+<form class="space-y-10">
+<!-- Tablet Name -->
+<div class="space-y-3">
+<label class="block font-headline font-bold text-sky-900 tracking-tight" for="med-name">Tablet Name</label>
+<div class="bg-surface-container-low rounded-lg transition-all focus-within:bg-primary-fixed">
+<input class="w-full bg-transparent border-none focus:ring-0 px-4 py-4 text-lg text-on-surface placeholder:text-slate-400" id="med-name" placeholder="e.g., Atorvastatin" type="text"/>
+</div>
+</div>
+<!-- Dosage & Frequency Bento Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-3">
+<label class="block font-headline font-bold text-sky-900 tracking-tight" for="dosage">Dosage</label>
+<div class="bg-surface-container-low rounded-lg flex items-center pr-4 transition-all focus-within:bg-primary-fixed">
+<input class="w-full bg-transparent border-none focus:ring-0 px-4 py-4 text-on-surface placeholder:text-slate-400" id="dosage" placeholder="1" type="text"/>
+<span class="text-slate-500 font-medium">tablet</span>
+</div>
+</div>
+<div class="space-y-3">
+<label class="block font-headline font-bold text-sky-900 tracking-tight" for="frequency">Frequency</label>
+<div class="bg-surface-container-low rounded-lg relative transition-all focus-within:bg-primary-fixed">
+<select class="w-full bg-transparent border-none focus:ring-0 px-4 py-4 text-on-surface appearance-none cursor-pointer" id="frequency">
+<option>Daily</option>
+<option>Weekly</option>
+<option>As needed (PRN)</option>
+<option>Twice a day</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Timing & Food Logic -->
+<div class="space-y-8">
+<div class="space-y-3">
+<label class="block font-headline font-bold text-sky-900 tracking-tight">Schedule Timing</label>
+<div class="flex flex-wrap gap-3">
+<button class="flex-1 min-w-[120px] bg-primary text-white rounded-lg py-4 px-4 flex items-center justify-between shadow-[0_8px_32px_rgba(0,75,113,0.08)]" type="button">
+<span class="font-bold">08:00 AM</span>
+<span class="material-symbols-outlined text-white/70">schedule</span>
+</button>
+<button class="w-14 h-14 bg-surface-container-low rounded-lg flex items-center justify-center text-primary-container" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Food Toggle -->
+<div class="bg-surface-container-low p-2 rounded-xl flex gap-2">
+<button class="flex-1 py-3 rounded-lg font-semibold transition-all bg-white text-primary shadow-sm" type="button">
+                        Before Food
+                    </button>
+<button class="flex-1 py-3 rounded-lg font-semibold transition-all text-slate-500 hover:bg-slate-200/50" type="button">
+                        After Food
+                    </button>
+</div>
+</div>
+<!-- Chips for Metadata -->
+<div class="flex flex-wrap gap-2">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">medication</span>
+                    TABLET
+                </div>
+<div class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">notifications_active</span>
+                    REMINDER ON
+                </div>
+</div>
+<!-- Action Area -->
+<div class="pt-6">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-white font-headline font-extrabold text-lg py-5 rounded-full shadow-lg transform active:scale-95 transition-transform" type="submit">
+                    Save Medication
+                </button>
+</div>
+</form>
+</main>
+<!-- Navigation Shell Placeholder Logic -->
+<!-- SUPPRESSED: Transactional Page (Add Medication) -->
+<!-- Contextual Success Indicator (Subtle) -->
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 w-full max-w-xs px-6 pointer-events-none">
+<div class="bg-inverse-surface text-inverse-on-surface py-3 px-6 rounded-full flex items-center gap-3 opacity-0 translate-y-4">
+<span class="material-symbols-outlined text-secondary-fixed">check_circle</span>
+<span class="text-sm font-medium">Medication details captured</span>
+</div>
+</div>
+</body></html>

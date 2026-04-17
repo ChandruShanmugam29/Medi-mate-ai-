@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Daily Wellness Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#8ecdff",
+                    "surface-variant": "#e0e3e4",
+                    "inverse-primary": "#8ecdff",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#40484f",
+                    "surface-bright": "#f7fafb",
+                    "secondary-container": "#94f0df",
+                    "on-surface": "#181c1d",
+                    "on-tertiary-fixed": "#00201d",
+                    "primary-fixed": "#cbe6ff",
+                    "tertiary-fixed-dim": "#71d7cd",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e5e9ea",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#00504a",
+                    "inverse-surface": "#2d3132",
+                    "secondary-fixed": "#97f3e2",
+                    "surface": "#f7fafb",
+                    "surface-dim": "#d7dadb",
+                    "on-primary-fixed": "#001e30",
+                    "on-primary": "#ffffff",
+                    "on-background": "#181c1d",
+                    "secondary-fixed-dim": "#7ad7c6",
+                    "on-primary-fixed-variant": "#004b71",
+                    "inverse-on-surface": "#eef1f2",
+                    "background": "#f7fafb",
+                    "tertiary-container": "#006a63",
+                    "outline": "#707880",
+                    "on-secondary-fixed": "#00201b",
+                    "tertiary-fixed": "#8ef4e9",
+                    "on-secondary-fixed-variant": "#005047",
+                    "surface-tint": "#006494",
+                    "on-primary-container": "#b6ddff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#006f62",
+                    "primary": "#004b71",
+                    "on-tertiary-container": "#83eadf",
+                    "secondary": "#006b5e",
+                    "surface-container-highest": "#e0e3e4",
+                    "surface-container-low": "#f1f4f5",
+                    "primary-container": "#006494",
+                    "outline-variant": "#c0c7d0",
+                    "error": "#ba1a1a",
+                    "surface-container": "#ebeeef"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-50/80 backdrop-blur-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a mature man with a warm, friendly smile in a bright clinical office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9OlGnml2TpZeQLkwdHwpzUuJowi3nEekHy0Kgx8TA7IzOnwvcpYIukcPXpzgAaLMG0APpNT7E_W58DAYaci-Nqo0u83WUWPjMCrZ0N62_AoX9g_uoZxIL9QTpsZfsJaNXwwW5jmgzLVKl23EB1DE1OpLfskiMKgfoJAG2WD5Ee80P_HZhOg-aUiMVF_zRPFw3WuiVoKyzmuoBj6RbcM1g_s7r9l5AsRe2-N8cSJkudKUucxFu5UobeE9y17xuy5VDYfohl4f07wya"/>
+</div>
+<span class="text-xl font-bold tracking-tight text-sky-900 font-headline">Daily Wellness</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-200/50 transition-colors active:scale-95 duration-200 text-sky-900">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-24 px-6 max-w-4xl mx-auto space-y-8">
+<!-- Welcome Section -->
+<section class="space-y-1">
+<h1 class="text-3xl font-extrabold font-headline tracking-tight text-on-surface">Good morning, Arthur</h1>
+<p class="text-on-surface-variant font-body">You have 4 medications scheduled for today.</p>
+</section>
+<!-- Activity Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Hydration Progress -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl flex flex-col justify-between h-48">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-sm font-semibold text-on-surface-variant font-label tracking-wide uppercase">Hydration</span>
+<h3 class="text-2xl font-bold text-on-surface font-headline">1,250 ml</h3>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium text-on-surface-variant">
+<span>Daily Goal</span>
+<span>2,000 ml</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-tertiary rounded-full" style="width: 62%"></div>
+</div>
+</div>
+</div>
+<!-- Steps Progress -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl flex flex-col justify-between h-48">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-sm font-semibold text-on-surface-variant font-label tracking-wide uppercase">Activity</span>
+<h3 class="text-2xl font-bold text-on-surface font-headline">4,821 steps</h3>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="directions_walk">directions_walk</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium text-on-surface-variant">
+<span>Daily Goal</span>
+<span>6,000 steps</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-fixed-dim rounded-full" style="width: 80%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Medication Summary (Tonal Transition Rule) -->
+<section class="space-y-6">
+<div class="flex justify-between items-center">
+<h2 class="text-xl font-bold font-headline text-on-surface">Today's Schedule</h2>
+<button class="text-primary font-semibold text-sm hover:underline">View Full Calendar</button>
+</div>
+<div class="space-y-8">
+<!-- Morning Slot -->
+<div class="space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="light_mode">light_mode</span>
+<h3 class="text-sm font-bold font-headline text-on-surface-variant uppercase tracking-widest">Morning Doses</h3>
+</div>
+<div class="space-y-3">
+<!-- Taken Medication -->
+<div class="bg-surface-container-low p-5 rounded-2xl flex items-center justify-between transition-all opacity-70">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface font-headline">Lisinopril</h4>
+<p class="text-sm text-on-surface-variant">10mg • Taken 8:05 AM</p>
+</div>
+</div>
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed text-xs font-bold rounded-full font-label">TAKEN</span>
+</div>
+<!-- Upcoming Medication -->
+<div class="bg-surface-container-lowest p-5 rounded-2xl flex items-center justify-between border-l-4 border-primary shadow-[0_4px_20px_rgba(0,75,113,0.04)]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-container/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="medication">medication</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface font-headline">Metformin</h4>
+<p class="text-sm text-on-surface-variant">500mg • With Breakfast</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full text-sm font-bold active:scale-95 transition-transform">Log Dose</button>
+</div>
+</div>
+</div>
+<!-- Afternoon Slot -->
+<div class="space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="wb_sunny">wb_sunny</span>
+<h3 class="text-sm font-bold font-headline text-on-surface-variant uppercase tracking-widest">Afternoon Doses</h3>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-2xl flex items-center justify-between border-l-4 border-outline-variant/30">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="pill">pill</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface font-headline">Multivitamin</h4>
+<p class="text-sm text-on-surface-variant">1 Capsule • 1:00 PM</p>
+</div>
+</div>
+<span class="text-xs font-bold text-on-surface-variant/60 font-label">UPCOMING</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-6">
+<button class="w-full py-5 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-3xl font-bold font-headline text-lg shadow-lg flex items-center justify-center gap-3 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Add New Medication
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-3 bg-white/80 backdrop-blur-xl shadow-[0_-8px_32px_rgba(0,75,113,0.08)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:bg-sky-50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-xs font-semibold font-label mt-1">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-sky-100 text-sky-900 rounded-2xl px-5 py-2 active:scale-90 duration-300 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="medication" style="font-variation-settings: 'FILL' 1;">medication</span>
+<span class="text-xs font-semibold font-label mt-1">Medication</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:bg-sky-50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-xs font-semibold font-label mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 px-5 py-2 hover:bg-sky-50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-xs font-semibold font-label mt-1">Settings</span>
+</a>
+</nav>
+</body></html>
